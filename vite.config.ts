@@ -1,21 +1,23 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    port: 5173
+  resolve: {
+    alias: {
+      // 关键：解决 ~antd/xxx.less
+      '~antd': path.resolve(__dirname, 'node_modules/antd'),
+    },
   },
-  optimizeDeps: {
-    include: [
-      'react',
-      'react-dom',
-      '@designable/core',
-      '@designable/react',
-      '@designable/formily',
-      '@formily/core',
-      '@formily/react',
-      '@formily/antd'
-    ]
-  }
+  css: {
+    preprocessorOptions: {
+      less: {
+        javascriptEnabled: true,
+      },
+    },
+  },
+  server: {
+    port: 5173,
+  },
 })
